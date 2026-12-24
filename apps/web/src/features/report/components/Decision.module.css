@@ -1,0 +1,98 @@
+.hero {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(1.75rem, 4vw, 3.5rem);
+}
+.copy h1 {
+  font-size: clamp(2.35rem, 6.65vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.046em;
+  margin-block: 1.2rem 0.95rem;
+}
+.copy em {
+  color: var(--accent);
+}
+.copy p {
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  max-width: 31rem;
+}
+.numbers {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.875rem, 2vw, 1.5rem);
+}
+.numbers div {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.numbers div + div {
+  border-left: 1px solid var(--rule);
+  padding-left: clamp(0.875rem, 2vw, 1.5rem);
+}
+.numbers strong {
+  font: 400 clamp(2.375rem, 4vw, 3rem)/1 var(--serif);
+  letter-spacing: -0.05em;
+}
+.numbers span {
+  max-width: 8.5em;
+  font-size: clamp(0.8125rem, 1.6vw, 0.875rem);
+  line-height: 1.35;
+}
+.action small {
+  display: block;
+  margin-top: 0.85rem;
+  font-size: 0.8125rem;
+}
+.action button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.375rem;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: 3px;
+  margin-top: 1.6rem;
+  width: 100%;
+}
+.action button:hover {
+  background: var(--ink);
+}
+@media (min-width: 36rem) {
+  .action button {
+    width: auto;
+  }
+}
+@media (min-width: 49rem) {
+  .hero {
+    grid-template-columns: 1.22fr 1fr;
+    align-items: center;
+    column-gap: 2rem;
+  }
+  .copy h1 {
+    font-size: clamp(2.55rem, 5vw, 3.75rem);
+  }
+}
+.numbers div:last-child span {
+  max-width: 11em;
+}
+@media (max-width: 25rem) {
+  .numbers div {
+    gap: 0.45rem;
+  }
+  .numbers {
+    gap: 0.6rem;
+  }
+  .numbers div + div {
+    padding-left: 0.6rem;
+  }
+  .numbers div:first-child span {
+    max-width: 7em;
+  }
+  .copy h1 {
+    font-size: 2.25rem;
+  }
+}

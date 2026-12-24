@@ -1,0 +1,42 @@
+.stages {
+  display: grid;
+  gap: 1.25rem;
+  margin-block: 1.5rem 2rem;
+}
+.stages > div {
+  display: grid;
+  align-items: center;
+  gap: 0.25rem;
+}
+.stages dt {
+  font-size: 0.9375rem;
+}
+.stages dd {
+  display: grid;
+  grid-template-columns: 1fr 2.5rem;
+  align-items: center;
+  text-align: right;
+  font: 400 1.75rem/1 var(--serif);
+}
+.track {
+  height: 1rem;
+  background: var(--rule);
+}
+.track > div {
+  height: 100%;
+  background: var(--muted);
+}
+.stages > div:last-child dd {
+  color: var(--accent);
+}
+.stages > div:last-child .track > div {
+  background: var(--accent);
+}
+@media (min-width: 48rem) {
+  .stages > div {
+    grid-template-columns: 20rem auto;
+  }
+  .track {
+    height: 1.5rem;
+  }
+}

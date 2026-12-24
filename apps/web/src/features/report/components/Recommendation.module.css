@@ -1,0 +1,43 @@
+.dialog {
+  width: min(43rem, 94vw);
+  padding: 0;
+  border: 0;
+  max-height: 90dvh;
+  color: var(--ink);
+  background: var(--paper);
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: var(--backdrop);
+}
+.content {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  display: grid;
+  gap: 1rem;
+}
+.content button {
+  position: absolute;
+  right: 0.5rem;
+  top: 0.5rem;
+  display: grid;
+  place-items: center;
+}
+.content button:hover,
+.content li::marker {
+  color: var(--accent);
+}
+.content h2 {
+  font-size: clamp(1.625rem, 4vw, 2.25rem);
+  max-width: 90%;
+}
+.content ol {
+  padding-left: 1.5rem;
+}
+.content li + li {
+  margin-top: 0.5rem;
+}
+.success {
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-weight: 600;
+}

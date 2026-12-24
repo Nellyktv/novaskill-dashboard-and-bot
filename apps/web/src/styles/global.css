@@ -1,0 +1,92 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    1rem/1.5 Inter,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd,
+ol {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font: 400 2rem/1.1 var(--serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+}
+h3 {
+  font-size: 1.5rem;
+}
+button,
+input {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+:focus-visible {
+  outline: 3px solid var(--reserve);
+  outline-offset: 4px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+section {
+  border-top: 1px solid var(--rule);
+  padding-block: var(--space);
+  min-width: 0;
+}
+section:first-child {
+  border-color: var(--ink);
+}
+p {
+  max-width: 42.5rem;
+  text-wrap: pretty;
+}
+small,
+figcaption {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes change {
+    from {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  output,
+  dd {
+    animation: change 180ms ease-out;
+  }
+  body,
+  body * {
+    transition-property: color, background-color, border-color, outline-color, stroke, fill;
+    transition-duration: 150ms;
+  }
+}

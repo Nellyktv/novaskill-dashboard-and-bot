@@ -1,0 +1,50 @@
+.chart,
+.plot {
+  min-width: 0;
+}
+.chart figcaption,
+.months {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.chart figcaption {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.chart strong {
+  font: 400 1.65rem/1 var(--serif);
+  color: var(--accent);
+}
+.plot {
+  height: 9rem;
+  font-size: 0.9375rem;
+}
+.point,
+.months {
+  color: var(--muted);
+}
+.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+.months {
+  font-size: 0.8125rem;
+  margin-top: 0.25rem;
+}
+.months > span {
+  width: 56px;
+  text-align: center;
+}
+.full {
+  display: none;
+}
+@media (min-width: 40rem) {
+  .short {
+    display: none;
+  }
+  .full {
+    display: inline;
+  }
+}

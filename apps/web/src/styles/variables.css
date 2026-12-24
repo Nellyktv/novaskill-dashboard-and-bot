@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light;
+  --paper: #f7f4ee;
+  --ink: #141414;
+  --muted: #6b6b6b;
+  --rule: #ddd6ca;
+  --accent: #c2410c;
+  --deficit: #b42318;
+  --balance: #2f6b3f;
+  --reserve: #1f4e79;
+  --backdrop: rgb(20 20 20 / 50%);
+  --serif: 'Source Serif 4', Georgia, serif;
+  --gutter: clamp(1.125rem, 5vw, 3.5rem);
+  --space: clamp(2.25rem, 5vw, 4rem);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #141311;
+  --ink: #ede8df;
+  --muted: #a39e94;
+  --rule: #2e2b27;
+  --accent: #f07a3e;
+  --deficit: #f0645a;
+  --balance: #5dbb7a;
+  --reserve: #6fa8dc;
+  --backdrop: rgb(0 0 0 / 75%);
+}

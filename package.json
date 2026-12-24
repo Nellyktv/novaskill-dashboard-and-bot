@@ -1,0 +1,31 @@
+{
+  "name": "lenivins-test-task",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.4.1",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @lenivins/novaskill-report dev",
+    "dev:bot": "pnpm --filter @lenivins/iloyou-bot dev",
+    "build": "pnpm -r --workspace-concurrency=1 build",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "typecheck": "tsc --noEmit && pnpm -r --workspace-concurrency=1 typecheck",
+    "lint": "eslint . --config eslint.config.ts --max-warnings=0",
+    "format": "prettier --write apps *.json eslint.config.ts *.yaml",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.36.0",
+    "@types/node": "^22.18.0",
+    "eslint": "^9.36.0",
+    "jiti": "^2",
+    "prettier": "^3.6.2",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.44.0",
+    "vitest": "^4.1.12"
+  }
+}

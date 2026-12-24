@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.local/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+*.log
+.DS_Store
+*service-account*.json
+ЗАДАНИЕ.md
+ПРОМПТ_ДЛЯ_CODEX.md
+ЗАДАЧА_CODEX_*.md
+ОТЧЁТ_CODEX.md

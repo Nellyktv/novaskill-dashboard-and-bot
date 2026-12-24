@@ -1,0 +1,60 @@
+.summary {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+.summary p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  line-height: 1.35;
+}
+.summary strong {
+  font: 400 clamp(2.75rem, 6vw, 4rem)/1 var(--serif);
+  color: var(--accent);
+  letter-spacing: -0.06em;
+}
+.timeline {
+  background: var(--rule);
+  margin: 3rem 0 2rem;
+  position: relative;
+  height: 2.25rem;
+  font-size: 0.8125rem;
+}
+.band {
+  position: absolute;
+  inset-block: 0;
+  background: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.band span {
+  position: absolute;
+  bottom: calc(100% + 0.35rem);
+  transform: translateX(-60%);
+}
+.band span + span {
+  left: 100%;
+  transform: translateX(-45%);
+}
+.tick {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  transform: translateX(-50%);
+  color: var(--muted);
+}
+.tick:nth-child(2) {
+  transform: none;
+}
+.tick:last-child {
+  transform: translateX(-100%);
+}
+@media (min-width: 45rem) {
+  .summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+  .summary p:first-child {
+    font-size: 1.125rem;
+  }
+}
