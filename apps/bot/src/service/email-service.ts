@@ -12,8 +12,8 @@ export const parseEmail = (text: string): Email | undefined => {
 const callSheets = <T>(operation: () => Promise<T>) =>
   Promise.resolve()
     .then(operation)
-    .catch(() => {
-      throw ApiError.unavailable(ERROR_CODES.SHEETS_UNAVAILABLE);
+    .catch((cause: unknown) => {
+      throw ApiError.unavailable(ERROR_CODES.SHEETS_UNAVAILABLE, cause);
     });
 
 export const createEmailService = (sheets: GoogleSheets) => {

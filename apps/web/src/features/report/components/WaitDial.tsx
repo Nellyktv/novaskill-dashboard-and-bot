@@ -1,5 +1,5 @@
-import { t } from '../../../shared/i18n/t.ts';
-import { MINUTES_PER_HOUR } from '../../../shared/utils/format.ts';
+import { t } from '@shared/i18n/t.ts';
+import { MINUTES_PER_HOUR } from '@shared/utils/format.ts';
 import { DIAL_HOURS, MARKS_PER_HOUR } from '../ReportPage.constants.ts';
 
 import styles from './WaitDial.module.css';

@@ -79,7 +79,7 @@ it('через handleUpdate отвечает об ошибке таблицы и
     'sendMessage',
     expect.objectContaining({ text: TEXTS.error }),
   ]);
-  expect(log).toHaveBeenCalledExactlyOnceWith(503, 'SHEETS_UNAVAILABLE');
+  expect(log).toHaveBeenCalledExactlyOnceWith(503, 'SHEETS_UNAVAILABLE', 'cause:', 'Error');
   await send(EMAIL);
   expect(api).toHaveBeenCalledTimes(2);
   expect(api.mock.calls[1][2]).toMatchObject({ text: TEXTS.saved });

@@ -2,10 +2,10 @@
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
 
-import { CURRENT_PERIOD, FLOW, FUNNELS } from '../../../shared/data/novaskill.ts';
-import { t } from '../../../shared/i18n/t.ts';
-import type { PeriodKey } from '../../../shared/types/report.ts';
-import { formatHours } from '../../../shared/utils/format.ts';
+import { CURRENT_PERIOD, FLOW, FUNNELS } from '@shared/data/novaskill.ts';
+import { t } from '@shared/i18n/t.ts';
+import type { PeriodKey } from '@shared/types/report.ts';
+import { formatHours } from '@shared/utils/format.ts';
 import {
   calcBaseStaff,
   calcDailyHours,
@@ -14,7 +14,7 @@ import {
   calcStaffWithReserve,
   getLoadStatus,
   getShiftPresets,
-} from '../../../shared/utils/staffing.ts';
+} from '@shared/utils/staffing.ts';
 import { PERIOD_OPTIONS, SHIFT_KEYS, SLIDER, STAGE_KEYS } from '../ReportPage.constants.ts';
 import { useReportMetrics, type Metrics } from './useReportMetrics.ts';
 import { useReportScenario } from './useReportScenario.ts';

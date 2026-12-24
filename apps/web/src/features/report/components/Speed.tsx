@@ -1,4 +1,4 @@
-import { t } from '../../../shared/i18n/t.ts';
+import { t } from '@shared/i18n/t.ts';
 import type { Metrics } from '../hooks/useReportMetrics.ts';
 import { ACTIVITY_KEYS, SPEED_KEYS, TEAM_KEYS } from '../ReportPage.constants.ts';
 import { SectionTitle } from './SectionTitle.tsx';

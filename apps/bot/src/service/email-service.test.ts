@@ -85,6 +85,10 @@ describe('Обработка имейла', () => {
 
       await expect(failed).rejects.toBeInstanceOf(ApiError);
       await expect(failed).rejects.toMatchObject({ status: 503, message: 'SHEETS_UNAVAILABLE' });
+      await expect(failed).rejects.toHaveProperty(
+        'cause',
+        expect.objectContaining({ message: ADDRESS }),
+      );
       await expect(next).resolves.toBe('saved');
       expect(googleSheets.appendRow).toHaveBeenLastCalledWith([
         expect.any(String),
@@ -102,6 +106,7 @@ describe('Обработка имейла', () => {
     await expect(saveEmail(ADDRESS)).rejects.toMatchObject({
       status: 503,
       message: 'SHEETS_UNAVAILABLE',
+      cause: expect.any(Error),
     });
     expect(googleSheets.appendRow).not.toHaveBeenCalled();
   });

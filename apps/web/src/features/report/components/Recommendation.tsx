@@ -1,6 +1,6 @@
 import { useEffect, useRef, type MouseEvent } from 'react';
 
-import { t } from '../../../shared/i18n/t.ts';
+import { t } from '@shared/i18n/t.ts';
 import type { Metrics } from '../hooks/useReportMetrics.ts';
 import { STEP_KEYS } from '../ReportPage.constants.ts';
 

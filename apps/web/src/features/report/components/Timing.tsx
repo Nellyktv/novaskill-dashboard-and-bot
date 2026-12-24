@@ -1,5 +1,5 @@
-import { t } from '../../../shared/i18n/t.ts';
-import { formatTime } from '../../../shared/utils/format.ts';
+import { t } from '@shared/i18n/t.ts';
+import { formatTime } from '@shared/utils/format.ts';
 import type { Metrics } from '../hooks/useReportMetrics.ts';
 import { DAY_HOURS, DAY_TICKS } from '../ReportPage.constants.ts';
 import { SectionTitle } from './SectionTitle.tsx';

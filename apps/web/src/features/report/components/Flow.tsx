@@ -1,5 +1,5 @@
-import { t } from '../../../shared/i18n/t.ts';
-import type { PeriodKey } from '../../../shared/types/report.ts';
+import { t } from '@shared/i18n/t.ts';
+import type { PeriodKey } from '@shared/types/report.ts';
 import type { Metrics } from '../hooks/useReportMetrics.ts';
 import { PERIOD_OPTIONS } from '../ReportPage.constants.ts';
 import { GrowthFigure } from './GrowthFigure.tsx';

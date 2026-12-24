@@ -1,7 +1,7 @@
 import type { ChangeEvent } from 'react';
 
-import { t } from '../../../shared/i18n/t.ts';
-import type { PeriodKey } from '../../../shared/types/report.ts';
+import { t } from '@shared/i18n/t.ts';
+import type { PeriodKey } from '@shared/types/report.ts';
 import type { Metrics } from '../hooks/useReportMetrics.ts';
 import { PERIOD_OPTIONS, SLIDER } from '../ReportPage.constants.ts';
 import { SectionTitle } from './SectionTitle.tsx';

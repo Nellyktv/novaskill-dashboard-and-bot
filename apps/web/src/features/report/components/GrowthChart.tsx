@@ -1,6 +1,6 @@
 import { Line, LineChart, ResponsiveContainer, XAxis } from 'recharts';
 
-import type { PeriodKey } from '../../../shared/types/report.ts';
+import type { PeriodKey } from '@shared/types/report.ts';
 import type { Metrics } from '../hooks/useReportMetrics.ts';
 import { CHART_MARGIN } from '../ReportPage.constants.ts';
 

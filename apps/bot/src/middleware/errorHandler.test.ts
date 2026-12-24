@@ -83,6 +83,26 @@ it('переживает сбой reply и не раскрывает текст 
   expect(JSON.stringify(log.mock.calls)).not.toContain('secret-token');
 });
 
+it('логирует безопасное описание причины сбоя Google без текста ошибки', async () => {
+  const log = mockLog();
+  const { ctx } = await createContext();
+  const cause = Object.assign(new Error(PRIVATE_TEXT), {
+    name: 'GaxiosError',
+    status: 403,
+    response: { status: 403, data: { error: { status: 'PERMISSION_DENIED' } } },
+  });
+  await botErrorHandler(new BotError(ApiError.unavailable('SHEETS_UNAVAILABLE', cause), ctx));
+  expect(log).toHaveBeenCalledExactlyOnceWith(
+    503,
+    'SHEETS_UNAVAILABLE',
+    'cause:',
+    'GaxiosError',
+    '403',
+    'PERMISSION_DENIED',
+  );
+  expect(JSON.stringify(log.mock.calls)).not.toContain(PRIVATE_TEXT);
+});
+
 const getStartupLog = (error: unknown) => {
   const log = mockLog();
   const exit = vi.spyOn(process, 'exit').mockImplementation(() => {

@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 
-import { t } from '../../../shared/i18n/t.ts';
-import type { PeriodKey } from '../../../shared/types/report.ts';
+import { t } from '@shared/i18n/t.ts';
+import type { PeriodKey } from '@shared/types/report.ts';
 import type { Metrics } from '../hooks/useReportMetrics.ts';
 import { ChartSkeleton } from './ChartSkeleton.tsx';
 

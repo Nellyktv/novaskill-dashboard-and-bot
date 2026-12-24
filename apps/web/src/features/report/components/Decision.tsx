@@ -1,4 +1,4 @@
-import { t } from '../../../shared/i18n/t.ts';
+import { t } from '@shared/i18n/t.ts';
 import type { Metrics } from '../hooks/useReportMetrics.ts';
 import { DECISION_KPIS } from '../ReportPage.constants.ts';
 import { SectionTitle } from './SectionTitle.tsx';

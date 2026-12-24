@@ -1,4 +1,4 @@
-import { t } from '../../shared/i18n/t.ts';
+import { t } from '@shared/i18n/t.ts';
 import { Decision } from './components/Decision.tsx';
 import { Flow } from './components/Flow.tsx';
 import { Funnel } from './components/Funnel.tsx';

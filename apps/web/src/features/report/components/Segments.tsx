@@ -1,4 +1,4 @@
-import { t, type TextKey } from '../../../shared/i18n/t.ts';
+import { t, type TextKey } from '@shared/i18n/t.ts';
 import type { Option } from '../ReportPage.constants.ts';
 
 import styles from './Segments.module.css';

@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { parse } from 'yaml';
 
@@ -19,6 +20,7 @@ const THEME_FILE = 'init-theme.js';
 const THEME_SCRIPT = `(${initTheme.toString()})();`;
 
 const config = defineConfig({
+  resolve: { alias: { '@shared': fileURLToPath(new URL('./src/shared', import.meta.url)) } },
   preview: { headers: SECURITY_HEADERS },
   plugins: [
     {

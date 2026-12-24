@@ -1,4 +1,4 @@
-import { auth, sheets } from 'googleapis/build/src/apis/sheets/index.js';
+import { auth, sheets } from '@googleapis/sheets';
 
 import type { Env } from '../types/env.ts';
 import type { GoogleSheets, SheetRow } from '../types/googleSheets.ts';

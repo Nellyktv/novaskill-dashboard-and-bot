@@ -1,5 +1,5 @@
-import { t } from '../../../shared/i18n/t.ts';
-import type { FunnelKey } from '../../../shared/types/report.ts';
+import { t } from '@shared/i18n/t.ts';
+import type { FunnelKey } from '@shared/types/report.ts';
 import type { Metrics } from '../hooks/useReportMetrics.ts';
 import { FUNNEL_OPTIONS } from '../ReportPage.constants.ts';
 import { SectionTitle } from './SectionTitle.tsx';

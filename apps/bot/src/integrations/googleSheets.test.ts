@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
   credentials: vi.fn(),
 }));
 
-vi.mock('googleapis/build/src/apis/sheets/index.js', () => ({
+vi.mock('@googleapis/sheets', () => ({
   auth: { JWT: mocks.credentials },
   sheets: () => ({ spreadsheets: { values: mocks } }),
 }));

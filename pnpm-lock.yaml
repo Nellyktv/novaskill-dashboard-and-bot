@@ -35,12 +35,12 @@ importers:
 
   apps/bot:
     dependencies:
+      '@googleapis/sheets':
+        specifier: ^18.3.0
+        version: 18.3.0
       fastify:
         specifier: ^5.6.0
         version: 5.12.10
-      googleapis:
-        specifier: ^191.0.0
-        version: 191.0.0
       grammy:
         specifier: ^1.38.0
         version: 1.48.0
@@ -497,6 +497,10 @@ packages:
 
   '@fontsource/source-serif-4@5.3.2':
     resolution: {integrity: sha512-HA1ODuOAOy/gNDqPIqzFA9R6d0zmqtpHVBnhZzDBfvWVodYSy57CD0V5hHdduZ+67YV6w10tZqJ2ngrUAwuWKQ==}
+
+  '@googleapis/sheets@18.3.0':
+    resolution: {integrity: sha512-4Yj2MSnUPzPbAXIZeH6T9ULaMGkNs1T9RMziHOZIEJFEcop397tkmqzSuIcsX/2LHMk8nSj7xt1Drp/psq8Omw==}
+    engines: {node: '>=22.0.0'}
 
   '@grammyjs/types@5.2.0':
     resolution: {integrity: sha512-URnzUV3rBEkEtsHz/+/na8uDJS45eD0vXGM73Ucps2nKpdVfhT4+EyYV8lDftazVRoWN2mT2hjMzMEbSPURBhA==}
@@ -1274,10 +1278,6 @@ packages:
   googleapis-common@9.4.2:
     resolution: {integrity: sha512-IyNrnXE17Xw/Vye1sl+A3e54ecmxzXTY4rmhWEzggLMnzwMaaO7mmRT1fZHtJCBfecvFk/7Oan90Rn5Zr9K4pg==}
     engines: {node: '>=22'}
-
-  googleapis@191.0.0:
-    resolution: {integrity: sha512-Zf0oyCPWJAk3x0BWamOnlwp5BVNIaE2BNlxq0M4wNgCy0F6YbPj+8cl6xc7EdFsf/SKmO52S9Juo9jNahAuI1Q==}
-    engines: {node: '>=22.0.0'}
 
   gopd@1.2.0:
     resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==}
@@ -2194,6 +2194,12 @@ snapshots:
 
   '@fontsource/source-serif-4@5.3.2': {}
 
+  '@googleapis/sheets@18.3.0':
+    dependencies:
+      googleapis-common: 9.4.2
+    transitivePeerDependencies:
+      - supports-color
+
   '@grammyjs/types@5.2.0': {}
 
   '@humanfs/core@0.19.2':
@@ -3016,13 +3022,6 @@ snapshots:
       google-logging-utils: 2.4.0
       qs: 6.17.2
       url-template: 2.0.8
-    transitivePeerDependencies:
-      - supports-color
-
-  googleapis@191.0.0:
-    dependencies:
-      google-auth-library: 11.4.1
-      googleapis-common: 9.4.2
     transitivePeerDependencies:
       - supports-color
 

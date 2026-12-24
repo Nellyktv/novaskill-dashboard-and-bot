@@ -2,7 +2,7 @@
 import { act, cleanup, renderHook } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
 
-import { CURRENT_PERIOD } from '../../../shared/data/novaskill.ts';
+import { CURRENT_PERIOD } from '@shared/data/novaskill.ts';
 import { SLIDER } from '../ReportPage.constants.ts';
 import { useReportScenario } from './useReportScenario.ts';
 

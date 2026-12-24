@@ -1,6 +1,6 @@
-import type { Params, TextKey } from '../../shared/i18n/t.ts';
-import type { FunnelKey, PeriodKey } from '../../shared/types/report.ts';
-import { CONTRACTOR_PER_SHIFT } from '../../shared/utils/staffing.ts';
+import type { Params, TextKey } from '@shared/i18n/t.ts';
+import type { FunnelKey, PeriodKey } from '@shared/types/report.ts';
+import { CONTRACTOR_PER_SHIFT } from '@shared/utils/staffing.ts';
 
 export interface Option<T> {
   key: T;

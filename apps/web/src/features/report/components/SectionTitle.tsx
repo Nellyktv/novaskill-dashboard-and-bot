@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { t } from '../../../shared/i18n/t.ts';
+import { t } from '@shared/i18n/t.ts';
 import { SECTION_NUMBERS } from '../ReportPage.constants.ts';
 
 import styles from './SectionTitle.module.css';

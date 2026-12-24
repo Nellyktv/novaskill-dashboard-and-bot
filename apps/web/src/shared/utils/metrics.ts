@@ -32,74 +32,106 @@ export const getStaffing = (period: PeriodKey) => {
 export const getGrowth = (key: keyof typeof FLOW.august) =>
   formatPercent(Math.round((FLOW.august[key] / FLOW.june[key] - 1) * PERCENT_SCALE));
 
-export const getReportFacts = () => {
+// Значения, которые повторяются в нескольких блоках страницы.
+const formatted = {
+  time: () => t('time', RESPONSE),
+  reserve: () => formatPercent(RESERVE_RATIO * PERCENT_SCALE),
+  managers: () => formatNumber(CONTRACTOR.managers),
+  window: () => ({ start: formatTime(EVENING.start), end: formatTime(EVENING.end) }),
+  share: () => formatPercent(EVENING.share),
+  fast: () => formatPercent(RESPONSE.fastShare),
+  launchPeaks: () =>
+    t('launchPeaks', {
+      peak: LAUNCH.peak,
+      ratio: Math.round(LAUNCH.peak / FLOW[CURRENT_PERIOD].contacts),
+    }),
+};
+
+/** Решение и рекомендация: первый экран и модальное окно. */
+export const getDecisionFacts = () => {
   const { perShift, base, total } = getStaffing(CURRENT_PERIOD);
-  const time = t('time', RESPONSE);
-  const reserve = formatPercent(RESERVE_RATIO * PERCENT_SCALE);
-  const managers = formatNumber(CONTRACTOR.managers);
-  const window = { start: formatTime(EVENING.start), end: formatTime(EVENING.end) };
-  const share = formatPercent(EVENING.share);
-  const fast = formatPercent(RESPONSE.fastShare);
-  const launchPeaks = t('launchPeaks', {
-    peak: LAUNCH.peak,
-    ratio: Math.round(LAUNCH.peak / FLOW[CURRENT_PERIOD].contacts),
-  });
-  const decision = {
-    actual: managers,
+  return {
+    actual: formatted.managers(),
     required: perShift,
     base,
     total,
-    reserve,
-    time,
+    reserve: formatted.reserve(),
+    time: formatted.time(),
     waitHours: RESPONSE.hours,
     waitMinutes: RESPONSE.minutes,
     minutes: RESPONSE.fastMinutes,
-    fast,
-    share,
-    ...window,
-    launchPeaks,
+    fast: formatted.fast(),
+    share: formatted.share(),
+    ...formatted.window(),
+    launchPeaks: formatted.launchPeaks(),
   };
-  const performance = {
+};
+
+/** Блок «Поток и динамика»: дни запуска и соотношение контактов к заявкам. */
+export const getFlowFacts = () => ({
+  launch: LAUNCH,
+  ratio: formatNumber(FLOW.august.contacts / FLOW.august.requests),
+});
+
+/** Блок «Когда приходят контакты». */
+export const getTimingFacts = () => ({
+  window: formatted.window(),
+  evening: EVENING,
+  share: formatted.share(),
+  days: WORK_DAYS_PER_WEEK,
+});
+
+/** Блок «Скорость ответа и команда». */
+export const getSpeedFacts = () => ({
+  speedParams: { minutes: RESPONSE.fastMinutes, hours: RESPONSE.workHours },
+  performance: {
     ...CONTRACTOR,
-    managers,
-    median: time,
-    fast,
+    managers: formatted.managers(),
+    median: formatted.time(),
+    fast: formatted.fast(),
     work: formatPercent(RESPONSE.workShare),
     automated: formatPercent(RESPONSE.automated),
     phone: t('minutes', { value: CONTRACTOR.phoneMinutes }),
     activity: t('hours', { value: formatNumber(CONTRACTOR.activeHours) }),
-  };
-  const model = {
-    launchPeaks,
+  },
+});
+
+/** Блок «Воронка продаж». */
+export const getFunnelFacts = () => ({
+  paymentDays: PAYMENT_DAYS,
+  conversion: {
+    ratio: formatNumber(FUNNELS.hot.paid / FUNNELS.warm.paid),
+    hot: FUNNELS.hot.paid,
+    warm: FUNNELS.warm.paid,
+    count: FUNNEL_SIZE,
+  },
+});
+
+/** Допущения модели под расчётом штата. */
+export const getModelFacts = () => {
+  const { perShift } = getStaffing(CURRENT_PERIOD);
+  return {
+    launchPeaks: formatted.launchPeaks(),
     daily: BASE_HOURS_AUGUST,
     hours: USEFUL_HOURS_PER_SHIFT,
     min: BALANCE_MIN_HOURS,
     max: BALANCE_MAX_HOURS,
-    reserve,
+    reserve: formatted.reserve(),
     shifts: ORIGINAL_SHIFTS,
     alternative: calcBaseStaff(perShift, ORIGINAL_SHIFTS),
     weekly: perShift * WORK_DAYS_PER_WEEK,
   };
-  return {
-    decision,
-    performance,
-    model,
-    window,
-    evening: EVENING,
-    share,
-    speedParams: { minutes: RESPONSE.fastMinutes, hours: RESPONSE.workHours },
-    launch: LAUNCH,
-    ratio: formatNumber(FLOW.august.contacts / FLOW.august.requests),
-    days: WORK_DAYS_PER_WEEK,
-    paymentDays: PAYMENT_DAYS,
-    conversion: {
-      ratio: formatNumber(FUNNELS.hot.paid / FUNNELS.warm.paid),
-      hot: FUNNELS.hot.paid,
-      warm: FUNNELS.warm.paid,
-      count: FUNNEL_SIZE,
-    },
-  };
 };
+
+/** Все факты страницы, собранные из блоков. */
+export const getReportFacts = () => ({
+  decision: getDecisionFacts(),
+  model: getModelFacts(),
+  ...getFlowFacts(),
+  ...getTimingFacts(),
+  ...getSpeedFacts(),
+  ...getFunnelFacts(),
+});
 
 export const getKpis = (period: PeriodKey, hours: number, perShift: number) => ({
   ...FLOW[period],

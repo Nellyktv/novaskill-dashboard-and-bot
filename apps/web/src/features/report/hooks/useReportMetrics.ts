@@ -1,8 +1,8 @@
-import { FLOW, FUNNELS } from '../../../shared/data/novaskill.ts';
-import { t } from '../../../shared/i18n/t.ts';
-import { formatHours } from '../../../shared/utils/format.ts';
-import { getGrowth, getKpis, getReportFacts, getStaffing } from '../../../shared/utils/metrics.ts';
-import { calcLoad, getLoadStatus, getShiftPresets } from '../../../shared/utils/staffing.ts';
+import { FLOW, FUNNELS } from '@shared/data/novaskill.ts';
+import { t } from '@shared/i18n/t.ts';
+import { formatHours } from '@shared/utils/format.ts';
+import { getGrowth, getKpis, getReportFacts, getStaffing } from '@shared/utils/metrics.ts';
+import { calcLoad, getLoadStatus, getShiftPresets } from '@shared/utils/staffing.ts';
 import {
   GROWTH_SERIES,
   KPI_KEYS,

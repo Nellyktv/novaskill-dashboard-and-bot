@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-import { CURRENT_PERIOD } from '../../../shared/data/novaskill.ts';
-import type { FunnelKey, PeriodKey } from '../../../shared/types/report.ts';
+import { CURRENT_PERIOD } from '@shared/data/novaskill.ts';
+import type { FunnelKey, PeriodKey } from '@shared/types/report.ts';
 import { SLIDER } from '../ReportPage.constants.ts';
 
 export const useReportScenario = () => {

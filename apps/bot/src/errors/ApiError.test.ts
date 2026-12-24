@@ -13,3 +13,9 @@ it.each([
   expect(error).toBeInstanceOf(Error);
   expect(error).toMatchObject({ name: 'ApiError', status, message: 'TEST_CODE' });
 });
+
+it('сохраняет исходную ошибку в cause', () => {
+  const cause = new Error('original');
+  expect(ApiError.unavailable('TEST_CODE', cause).cause).toBe(cause);
+  expect(ApiError.unavailable('TEST_CODE').cause).toBeUndefined();
+});

@@ -5,12 +5,14 @@ import { getStartupSecrets } from '../env.ts';
 import { ApiError, ERROR_CODES } from '../errors/ApiError.ts';
 import { InvalidEnvError } from '../errors/InvalidEnvError.ts';
 import { TEXTS } from '../texts/ru.ts';
+import { describeCause } from '../utils/describeCause.ts';
 
 const SERVER_ERROR = 500;
 
 const logError = (error: unknown) => {
   if (error instanceof ApiError) {
-    console.error(error.status, error.message);
+    const cause = describeCause(error.cause);
+    console.error(error.status, error.message, ...(cause.length ? ['cause:', ...cause] : []));
     return;
   }
   console.error(ERROR_CODES.UNEXPECTED_ERROR, error instanceof Error ? error.name : 'Unknown');

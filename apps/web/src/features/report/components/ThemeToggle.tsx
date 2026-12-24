@@ -1,5 +1,5 @@
-import { useTheme } from '../../../shared/hooks/useTheme.ts';
-import { t } from '../../../shared/i18n/t.ts';
+import { useTheme } from '@shared/hooks/useTheme.ts';
+import { t } from '@shared/i18n/t.ts';
 
 import styles from './ThemeToggle.module.css';
 
