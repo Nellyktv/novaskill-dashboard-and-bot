@@ -4,7 +4,7 @@
 
 Проект сделан как тестовое задание для LENIVINS.AI на позицию AI Product Builder. Компания NovaSkill и все цифры вымышлены.
 
-**[Открыть дашборд](#)** · **Бот: [@iloyou019bot](https://t.me/iloyou019bot)**
+**[Открыть дашборд](https://novaskill-report.onrender.com)** · **Бот: [@iloyou019bot](https://t.me/iloyou019bot)**
 
 ![Первый экран: рекомендация и медиана первого касания](docs/screenshots/hero.png)
 
