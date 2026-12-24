@@ -15,6 +15,8 @@
 | Дашборд | Одностраничный отчёт за июнь–август 2026: поток заявок, скорость ответа, воронка, расчёт штата и итоговая рекомендация | React 18, TypeScript, Vite, Recharts, CSS Modules | [`apps/web`](apps/web) |
 | Бот | Принимает имейл, проверяет его и записывает строку «дата и время (МСК) + email» на лист «Задача 2» | Node.js 22, grammY, Fastify, Google Sheets API, Zod | [`apps/bot`](apps/bot) |
 
+Оба приложения запускаются одной командой через Docker Compose, в продакшене работают на Render.
+
 ## Дашборд
 
 ### Решение — на первом экране
@@ -95,6 +97,17 @@ pnpm dev:web
 | `pnpm build` | Сборка в `apps/web/dist` и `apps/bot/dist` |
 
 Чтобы запустить бота, скопируйте `apps/bot/.env.example` в `apps/bot/.env` и заполните токен, ID таблицы и данные сервисного аккаунта Google.
+
+### Docker
+
+```sh
+docker compose up --build
+```
+
+- **web** — сборка Vite, которую раздаёт nginx на http://localhost:8080. Заголовки безопасности генерируются из `render.yaml`, поэтому совпадают с продакшеном.
+- **bot** — многоэтапная сборка на `node:22-alpine`: в итоговом образе только `dist` и рабочие зависимости, процесс запущен не от root. Настройки берутся из `apps/bot/.env`.
+
+При `NODE_ENV=development` бот работает через long polling и снимает вебхук. Используйте токен тестового бота, а не опубликованного.
 
 Настройка Telegram, Google Таблицы и деплой на Render описаны в [docs/DEPLOY.md](docs/DEPLOY.md).
 

@@ -1,0 +1,23 @@
+# Локальный запуск: docker compose up --build
+# Сайт: http://localhost:8080. Бот читает настройки из apps/bot/.env.
+# При NODE_ENV=development бот работает через long polling и снимает вебхук,
+# поэтому используйте токен тестового бота, а не опубликованного.
+name: novaskill
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - '8080:80'
+    restart: unless-stopped
+
+  bot:
+    build:
+      context: .
+      dockerfile: apps/bot/Dockerfile
+    env_file: apps/bot/.env
+    ports:
+      - '3000:3000'
+    restart: unless-stopped
